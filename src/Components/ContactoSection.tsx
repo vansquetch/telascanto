@@ -9,8 +9,11 @@ export const Contacto = () => {
     tipo: "cancion",
   });
 
-  const handleChange = (e) =>
-    setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
+  const handleChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >,
+  ) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
   const handleSubmit = () => {
     if (!form.contacto) return;

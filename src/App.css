@@ -1,0 +1,219 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Fredoka+One&family=Nunito:wght@400;600;700&display=swap");
+
+:root {
+  --rojo: #ed4e26;
+  --amarillo: #ffd68a;
+  --menta: #a6aeb3;
+  --negro: #372c28;
+  --crema: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--crema);
+  color: var(--negro);
+  font-family: "Nunito", sans-serif;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: "Fredoka One", cursive;
+}
+.font-handw {
+  font-family: "Caveat", cursive;
+}
+
+/* ── Brush-stroke underline ── */
+.brush {
+  position: relative;
+  display: inline-block;
+}
+.brush::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  bottom: -4px;
+  width: calc(100% + 4px);
+  height: 10px;
+  background: var(--amarillo);
+  border-radius: 50%;
+  z-index: -1;
+  transform: rotate(-1deg) scaleX(1.04);
+}
+
+/* ── Wiggly border card ── */
+.wiggly {
+  border: 3px solid var(--negro);
+  border-radius: 28px 12px 28px 12px / 12px 28px 12px 28px;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.wiggly:hover {
+  transform: translateY(-4px) rotate(0.4deg);
+  box-shadow: 6px 8px 0 var(--negro);
+}
+
+/* ── Blob shapes ── */
+.blob-rojo {
+  background: var(--rojo);
+  border-radius: 60% 40% 55% 45% / 45% 55% 40% 60%;
+}
+.blob-menta {
+  background: var(--menta);
+  border-radius: 45% 55% 40% 60% / 60% 40% 55% 45%;
+}
+.blob-amarillo {
+  background: var(--amarillo);
+  border-radius: 55% 45% 60% 40% / 40% 60% 45% 55%;
+}
+
+/* ── Step number circle ── */
+.step-num {
+  font-family: "Fredoka One", cursive;
+  font-size: 2rem;
+  color: var(--crema);
+  background: var(--negro);
+  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 3px solid var(--amarillo);
+}
+
+/* ── Price badge ── */
+.price-badge {
+  font-family: "Fredoka One", cursive;
+  background: var(--rojo);
+  color: #fff;
+  padding: 6px 20px;
+  border-radius: 999px;
+  border: 3px solid var(--negro);
+  display: inline-block;
+  transform: rotate(-2deg);
+}
+
+/* ── Input focus ── */
+.tlc-input:focus {
+  outline: 3px solid var(--rojo);
+}
+
+/* ── CTA button ── */
+.btn-main {
+  font-family: "Fredoka One", cursive;
+  font-size: 1.2rem;
+  background: var(--crema);
+  color: var(--rojo);
+  border: 3px solid var(--negro);
+  border-radius: 999px;
+  padding: 14px 36px;
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+  box-shadow: 4px 4px 0 var(--negro);
+}
+.btn-main:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 6px 6px 0 var(--negro);
+}
+.btn-main:active {
+  transform: translateY(1px);
+  box-shadow: 2px 2px 0 var(--negro);
+}
+
+.btn-sec {
+  font-family: "Fredoka One", cursive;
+  font-size: 1.1rem;
+  background: transparent;
+  color: var(--negro);
+  border: 3px solid var(--negro);
+  border-radius: 999px;
+  padding: 12px 32px;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    transform 0.15s;
+}
+.btn-sec:hover {
+  background: var(--amarillo);
+  transform: rotate(-1deg);
+}
+
+/* ── Note lines background ── */
+.note-lines {
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 27px,
+    rgba(0, 0, 0, 0.07) 28px
+  );
+}
+
+/* ── Floating music notes animation ── */
+@keyframes float-up {
+  0% {
+    opacity: 0;
+    transform: translateY(0) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-120px) rotate(25deg);
+  }
+}
+.note {
+  position: absolute;
+  animation: float-up 3.5s ease-in infinite;
+}
+
+/* ── Scroll-reveal (CSS only) ── */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.reveal {
+  animation: reveal 0.7s ease both;
+}
+.delay-1 {
+  animation-delay: 0.15s;
+}
+.delay-2 {
+  animation-delay: 0.3s;
+}
+.delay-3 {
+  animation-delay: 0.45s;
+}
+.delay-4 {
+  animation-delay: 0.6s;
+}
+
+/* ── Horizontal marquee ── */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 18s linear infinite;
+  display: flex;
+}
